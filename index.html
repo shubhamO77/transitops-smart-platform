@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TransitOps | Smart Transport Operations Platform</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <div class="app-frame">
+      <section id="loginView" class="login-view">
+        <div class="login-card">
+          <div class="brand-lockup">
+            <p class="eyebrow">Hackathon Submission</p>
+            <h1>TransitOps</h1>
+            <p class="lede">
+              Smart transport operations platform for fleet, driver, trip,
+              maintenance, and finance workflows.
+            </p>
+          </div>
+
+          <div class="feature-strip">
+            <div class="feature-pill">RBAC</div>
+            <div class="feature-pill">Dispatch Rules</div>
+            <div class="feature-pill">Maintenance Workflow</div>
+            <div class="feature-pill">Analytics + CSV</div>
+          </div>
+
+          <form id="loginForm" class="panel form-panel">
+            <div class="field-grid single">
+              <label>
+                <span>Email</span>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  value="fleet@transitops.com"
+                  required
+                />
+              </label>
+              <label>
+                <span>Password</span>
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  value="demo123"
+                  required
+                />
+              </label>
+            </div>
+            <button type="submit" class="primary-btn">Sign In</button>
+          </form>
+
+          <div class="panel demo-panel">
+            <div class="panel-head">
+              <h2>Demo Accounts</h2>
+              <p>Use any role to explore the role-based experience.</p>
+            </div>
+            <div class="demo-grid">
+              <button
+                class="demo-account"
+                data-email="fleet@transitops.com"
+                data-password="demo123"
+              >
+                <strong>Fleet Manager</strong>
+                <span>Full operations control</span>
+              </button>
+              <button
+                class="demo-account"
+                data-email="driver@transitops.com"
+                data-password="demo123"
+              >
+                <strong>Driver</strong>
+                <span>Trips and delivery visibility</span>
+              </button>
+              <button
+                class="demo-account"
+                data-email="safety@transitops.com"
+                data-password="demo123"
+              >
+                <strong>Safety Officer</strong>
+                <span>Compliance and maintenance</span>
+              </button>
+              <button
+                class="demo-account"
+                data-email="finance@transitops.com"
+                data-password="demo123"
+              >
+                <strong>Financial Analyst</strong>
+                <span>Costs, efficiency, and ROI</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="appView" class="shell hidden">
+        <aside class="sidebar">
+          <div>
+            <div class="brand-tile">
+              <div class="brand-mark">T</div>
+              <div>
+                <p class="eyebrow">TransitOps</p>
+                <h2>Control Center</h2>
+              </div>
+            </div>
+
+            <div id="sessionMeta" class="panel compact-panel session-meta"></div>
+
+            <nav id="navTabs" class="nav-tabs">
+              <button data-section="dashboard" class="nav-tab active">
+                Dashboard
+              </button>
+              <button data-section="vehicles" class="nav-tab">Vehicles</button>
+              <button data-section="drivers" class="nav-tab">Drivers</button>
+              <button data-section="trips" class="nav-tab">Trips</button>
+              <button data-section="maintenance" class="nav-tab">
+                Maintenance
+              </button>
+              <button data-section="finance" class="nav-tab">Finance</button>
+              <button data-section="reports" class="nav-tab">Reports</button>
+            </nav>
+          </div>
+
+          <div class="sidebar-footer">
+            <button id="resetDataBtn" class="ghost-btn">Reset Demo Data</button>
+            <button id="logoutBtn" class="secondary-btn">Logout</button>
+          </div>
+        </aside>
+
+        <main class="main-stage">
+          <header class="hero-header">
+            <div>
+              <p class="eyebrow">Operations Overview</p>
+              <h1>Fleet visibility without spreadsheets</h1>
+              <p id="summaryLine" class="subtext"></p>
+            </div>
+            <div class="hero-badges">
+              <div class="chip" id="clockChip"></div>
+              <div class="chip accent-chip">Responsive demo build</div>
+            </div>
+          </header>
+
+          <div id="alertsBar" class="alerts-bar"></div>
+
+          <section id="dashboard" class="page-section active">
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Dashboard Filters</h2>
+                <p>Slice KPIs by vehicle type, status, and operating region.</p>
+              </div>
+              <form id="dashboardFilters" class="field-grid filters-grid">
+                <label>
+                  <span>Vehicle Type</span>
+                  <select id="filterType" name="filterType">
+                    <option value="all">All types</option>
+                  </select>
+                </label>
+                <label>
+                  <span>Status</span>
+                  <select id="filterStatus" name="filterStatus">
+                    <option value="all">All statuses</option>
+                    <option value="Available">Available</option>
+                    <option value="On Trip">On Trip</option>
+                    <option value="In Shop">In Shop</option>
+                    <option value="Retired">Retired</option>
+                  </select>
+                </label>
+                <label>
+                  <span>Region</span>
+                  <select id="filterRegion" name="filterRegion">
+                    <option value="all">All regions</option>
+                  </select>
+                </label>
+              </form>
+            </div>
+
+            <div id="kpiGrid" class="kpi-grid"></div>
+
+            <div class="split-layout">
+              <div class="panel">
+                <div class="panel-head">
+                  <h2>Utilization by Vehicle Type</h2>
+                  <p>See which categories are carrying the current workload.</p>
+                </div>
+                <div id="utilizationBars" class="utilization-bars"></div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-head">
+                  <h2>Recent Activity</h2>
+                  <p>Latest dispatch, maintenance, fuel, and cost events.</p>
+                </div>
+                <div id="recentActivity" class="activity-list"></div>
+              </div>
+            </div>
+          </section>
+
+          <section id="vehicles" class="page-section">
+            <div class="section-grid">
+              <div class="panel">
+                <div class="panel-head">
+                  <h2>Vehicle Registry</h2>
+                  <p>Create or update fleet assets with unique registrations.</p>
+                </div>
+                <form id="vehicleForm" class="form-panel">
+                  <input type="hidden" id="vehicleId" name="vehicleId" />
+                  <div class="field-grid">
+                    <label>
+                      <span>Registration No.</span>
+                      <input type="text" id="regNo" name="regNo" required />
+                    </label>
+                    <label>
+                      <span>Vehicle Name / Model</span>
+                      <input type="text" id="model" name="model" required />
+                    </label>
+                    <label>
+                      <span>Type</span>
+                      <input type="text" id="type" name="type" required />
+                    </label>
+                    <label>
+                      <span>Region</span>
+                      <input type="text" id="region" name="region" required />
+                    </label>
+                    <label>
+                      <span>Max Load Capacity (kg)</span>
+                      <input
+                        type="number"
+                        id="capacityKg"
+                        name="capacityKg"
+                        min="1"
+                        required
+                      />
+                    </label>
+                    <label>
+                      <span>Odometer (km)</span>
+                      <input
+                        type="number"
+                        id="odometerKm"
+                        name="odometerKm"
+                        min="0"
+                        required
+                      />
+                    </label>
+                    <label>
+                      <span>Acquisition Cost</span>
+                      <input
+                        type="number"
+                        id="acquisitionCost"
+                        name="acquisitionCost"
+                        min="0"
+                        required
+                      />
+                    </label>
+                    <label>
+                      <span>Status</span>
+                      <select id="vehicleStatus" name="vehicleStatus">
+                        <option value="Available">Available</option>
+                        <option value="On Trip">On Trip</option>
+                        <option value="In Shop">In Shop</option>
+                        <option value="Retired">Retired</option>
+                      </select>
+                    </label>
+                  </div>
+                  <div class="button-row">
+                    <button type="submit" class="primary-btn">
+                      Save Vehicle
+                    </button>
+                    <button
+                      type="button"
+                      id="cancelVehicleEdit"
+                      class="ghost-btn"
+                    >
+                      Clear
+                    </button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="panel">
+                <div class="panel-head">
+                  <h2>Fleet Inventory</h2>
+                  <p>Retired or in-shop vehicles are excluded from dispatch.</p>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Registration</th>
+                        <th>Model</th>
+                        <th>Type</th>
+                        <th>Capacity</th>
+                        <th>Status</th>
+                        <th>Region</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="vehiclesTable"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="drivers" class="page-section">
+            <div class="section-grid">
+              <div class="panel">
+                <div class="panel-head">
+                  <h2>Driver Management</h2>
+                  <p>Track license validity, safety score, and duty status.</p>
+                </div>
+                <form id="driverForm" class="form-panel">
+                  <input type="hidden" id="driverId" name="driverId" />
+                  <div class="field-grid">
+                    <label>
+                      <span>Name</span>
+                      <input type="text" id="driverName" name="driverName" required />
+                    </label>
+                    <label>
+                      <span>License Number</span>
+                      <input
+                        type="text"
+                        id="licenseNumber"
+                        name="licenseNumber"
+                        required
+                      />
+                    </label>
+                    <label>
+                      <span>License Category</span>
+                      <input
+                        type="text"
+                        id="licenseCategory"
+                        name="licenseCategory"
+                        required
+                      />
+                    </label>
+                    <label>
+                      <span>License Expiry Date</span>
+                      <input
+                        type="date"
+                        id="licenseExpiry"
+                        name="licenseExpiry"
+                        required
+                      />
+                    </label>
+                    <label>
+                      <span>Contact Number</span>
+                      <input type="text" id="contactNumber" name="contactNumber" required />
+                    </label>
+                    <label>
+                      <span>Safety Score</span>
+                      <input
+                        type="number"
+                        id="safetyScore"
+                        name="safetyScore"
+                        min="0"
+                        max="100"
+                        required
+                      />
+                    </label>
+                    <label>
+                      <span>Status</span>
+                      <select id="driverStatus" name="driverStatus">
+                        <option value="Available">Available</option>
+                        <option value="On Trip">On Trip</option>
+                        <option value="Off Duty">Off Duty</option>
+                        <option value="Suspended">Suspended</option>
+                      </select>
+                    </label>
+                  </div>
+                  <div class="button-row">
+                    <button type="submit" class="primary-btn">
+                      Save Driver
+                    </button>
+                    <button
+                      type="button"
+                      id="cancelDriverEdit"
+                      class="ghost-btn"
+                    >
+                      Clear
+                    </button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="panel">
+                <div class="panel-head">
+                  <h2>Driver Roster</h2>
+                  <p>Suspended or expired-license drivers cannot be assigned.</p>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Name</th>
+                        <th>License</th>
+                        <th>Expiry</th>
+                        <th>Safety</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="driversTable"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="trips" class="page-section">
+            <div class="section-grid">
+              <div class="panel">
+                <div class="panel-head">
+                  <h2>Create Trip</h2>
+                  <p>Draft trips first, then dispatch once validations pass.</p>
+                </div>
+                <form id="tripForm" class="form-panel">
+                  <div class="field-grid">
+                    <label>
+                      <span>Source</span>
+                      <input type="text" id="tripSource" name="tripSource" required />
+                    </label>
+                    <label>
+                      <span>Destination</span>
+                      <input
+                        type="text"
+                        id="tripDestination"
+                        name="tripDestination"
+                        required
+                      />
+                    </label>
+                    <label>
+                      <span>Vehicle</span>
+                      <select id="tripVehicleId" name="tripVehicleId" required></select>
+                    </label>
+                    <label>
+                      <span>Driver</span>
+                      <select id="tripDriverId" name="tripDriverId" required></select>
+                    </label>
+                    <label>
+                      <span>Cargo Weight (kg)</span>
+                      <input
+                        type="number"
+                        id="cargoWeightKg"
+                        name="cargoWeightKg"
+                        min="1"
+                        required
+                      />
+                    </label>
+                    <label>
+                      <span>Planned Distance (km)</span>
+                      <input
+                        type="number"
+                        id="plannedDistanceKm"
+                        name="plannedDistanceKm"
+                        min="1"
+                        required
+                      />
+                    </label>
+                    <label>
+                      <span>Estimated Revenue</span>
+                      <input type="number" id="tripRevenue" name="tripRevenue" min="0" required />
+                    </label>
+                  </div>
+                  <div class="button-row">
+                    <button type="submit" class="primary-btn">Save Draft Trip</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="panel">
+                <div class="panel-head">
+                  <h2>Trip Lifecycle</h2>
+                  <p>Draft → Dispatched → Completed or Cancelled.</p>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Route</th>
+                        <th>Vehicle</th>
+                        <th>Driver</th>
+                        <th>Cargo</th>
+                        <th>Status</th>
+                        <th>Planned Distance</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tripsTable"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="maintenance" class="page-section">
+            <div class="section-grid">
+              <div class="panel">
+                <div class="panel-head">
+                  <h2>Maintenance Log</h2>
+                  <p>Active maintenance automatically moves vehicles to In Shop.</p>
+                </div>
+                <form id="maintenanceForm" class="form-panel">
+                  <div class="field-grid">
+                    <label>
+                      <span>Vehicle</span>
+                      <select
+                        id="maintenanceVehicleId"
+                        name="maintenanceVehicleId"
+                        required
+                      ></select>
+                    </label>
+                    <label>
+                      <span>Maintenance Title</span>
+                      <input
+                        type="text"
+                        id="maintenanceTitle"
+                        name="maintenanceTitle"
+                        required
+                      />
+                    </label>
+                    <label>
+                      <span>Cost</span>
+                      <input
+                        type="number"
+                        id="maintenanceCost"
+                        name="maintenanceCost"
+                        min="0"
+                        required
+                      />
+                    </label>
+                    <label>
+                      <span>Start Date</span>
+                      <input
+                        type="date"
+                        id="maintenanceStartDate"
+                        name="maintenanceStartDate"
+                        required
+                      />
+                    </label>
+                    <label class="wide">
+                      <span>Description</span>
+                      <textarea
+                        id="maintenanceDescription"
+                        name="maintenanceDescription"
+                        rows="4"
+                      ></textarea>
+                    </label>
+                  </div>
+                  <div class="button-row">
+                    <button type="submit" class="primary-btn">
+                      Create Maintenance Record
+                    </button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="panel">
+                <div class="panel-head">
+                  <h2>Maintenance History</h2>
+                  <p>Close active records to restore vehicles back to service.</p>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Vehicle</th>
+                        <th>Issue</th>
+                        <th>Start</th>
+                        <th>Cost</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="maintenanceTable"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="finance" class="page-section">
+            <div class="section-grid">
+              <div class="panel">
+                <div class="panel-head">
+                  <h2>Fuel Logging</h2>
+                  <p>Capture liters, cost, date, and optional trip reference.</p>
+                </div>
+                <form id="fuelForm" class="form-panel">
+                  <div class="field-grid">
+                    <label>
+                      <span>Vehicle</span>
+                      <select id="fuelVehicleId" name="fuelVehicleId" required></select>
+                    </label>
+                    <label>
+                      <span>Trip</span>
+                      <select id="fuelTripId" name="fuelTripId"></select>
+                    </label>
+                    <label>
+                      <span>Liters</span>
+                      <input type="number" id="fuelLiters" name="fuelLiters" min="0" step="0.1" required />
+                    </label>
+                    <label>
+                      <span>Cost</span>
+                      <input type="number" id="fuelCost" name="fuelCost" min="0" step="0.01" required />
+                    </label>
+                    <label>
+                      <span>Date</span>
+                      <input type="date" id="fuelDate" name="fuelDate" required />
+                    </label>
+                  </div>
+                  <div class="button-row">
+                    <button type="submit" class="primary-btn">Add Fuel Log</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="panel">
+                <div class="panel-head">
+                  <h2>Other Expenses</h2>
+                  <p>Track tolls, repairs, parking, and operational overhead.</p>
+                </div>
+                <form id="expenseForm" class="form-panel">
+                  <div class="field-grid">
+                    <label>
+                      <span>Vehicle</span>
+                      <select
+                        id="expenseVehicleId"
+                        name="expenseVehicleId"
+                        required
+                      ></select>
+                    </label>
+                    <label>
+                      <span>Category</span>
+                      <input
+                        type="text"
+                        id="expenseCategory"
+                        name="expenseCategory"
+                        value="Toll"
+                        required
+                      />
+                    </label>
+                    <label>
+                      <span>Amount</span>
+                      <input
+                        type="number"
+                        id="expenseAmount"
+                        name="expenseAmount"
+                        min="0"
+                        step="0.01"
+                        required
+                      />
+                    </label>
+                    <label>
+                      <span>Date</span>
+                      <input type="date" id="expenseDate" name="expenseDate" required />
+                    </label>
+                    <label class="wide">
+                      <span>Note</span>
+                      <textarea id="expenseNote" name="expenseNote" rows="4"></textarea>
+                    </label>
+                  </div>
+                  <div class="button-row">
+                    <button type="submit" class="primary-btn">Add Expense</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div class="split-layout">
+              <div class="panel">
+                <div class="panel-head">
+                  <h2>Recent Fuel Logs</h2>
+                  <p id="fuelSummaryLine"></p>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Vehicle</th>
+                        <th>Liters</th>
+                        <th>Cost</th>
+                        <th>Date</th>
+                      </tr>
+                    </thead>
+                    <tbody id="fuelTable"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-head">
+                  <h2>Recent Expenses</h2>
+                  <p id="expenseSummaryLine"></p>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Vehicle</th>
+                        <th>Category</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                      </tr>
+                    </thead>
+                    <tbody id="expensesTable"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="reports" class="page-section">
+            <div class="panel">
+              <div class="panel-head">
+                <h2>Reports & Analytics</h2>
+                <p>
+                  Fuel efficiency, operational cost, utilization, and ROI per
+                  vehicle.
+                </p>
+              </div>
+
+              <div class="button-row export-row">
+                <button class="secondary-btn" data-action="export" data-export="vehicles">
+                  Export Vehicles CSV
+                </button>
+                <button class="secondary-btn" data-action="export" data-export="drivers">
+                  Export Drivers CSV
+                </button>
+                <button class="secondary-btn" data-action="export" data-export="trips">
+                  Export Trips CSV
+                </button>
+                <button class="secondary-btn" data-action="export" data-export="analytics">
+                  Export Analytics CSV
+                </button>
+              </div>
+
+              <div id="reportHighlights" class="kpi-grid compact-kpis"></div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Vehicle</th>
+                      <th>Distance</th>
+                      <th>Fuel Efficiency</th>
+                      <th>Fuel Cost</th>
+                      <th>Maintenance Cost</th>
+                      <th>Operational Cost</th>
+                      <th>Revenue</th>
+                      <th>ROI</th>
+                    </tr>
+                  </thead>
+                  <tbody id="analyticsTable"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </main>
+      </section>
+    </div>
+
+    <div id="toastStack" class="toast-stack"></div>
+    <script src="app.js" defer></script>
+  </body>
+</html>
